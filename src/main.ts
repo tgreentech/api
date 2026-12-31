@@ -1,7 +1,9 @@
 import 'reflect-metadata';
 import { ConsoleLogger } from '@nestjs/common';
+// A Vercel identifica a entrada do NestJS pelo import de @nestjs/core.
+import { NestFactory } from '@nestjs/core';
 import { config } from 'dotenv';
-import { createApp } from './app.js';
+import { createApp } from './create-app.js';
 import { getServerConfig } from './server.config.js';
 
 const logger = new ConsoleLogger('Bootstrap', { json: true });
@@ -13,7 +15,7 @@ async function bootstrap() {
   }
 
   const { host, port, swaggerEnabled } = getServerConfig(process.env);
-  const app = await createApp({ logger, swaggerEnabled });
+  const app = await createApp(NestFactory, { logger, swaggerEnabled });
   app.enableShutdownHooks(['SIGINT', 'SIGTERM'], { useProcessExit: true });
 
   try {

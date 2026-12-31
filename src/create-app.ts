@@ -1,5 +1,5 @@
 import type { LoggerService } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
+import type { NestFactory } from '@nestjs/core';
 import {
   FastifyAdapter,
   type NestFastifyApplication,
@@ -13,8 +13,11 @@ interface AppOptions {
   swaggerEnabled: boolean;
 }
 
-export async function createApp({ logger, swaggerEnabled }: AppOptions) {
-  const app = await NestFactory.create<NestFastifyApplication>(
+export async function createApp(
+  factory: typeof NestFactory,
+  { logger, swaggerEnabled }: AppOptions,
+) {
+  const app = await factory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter(),
     { logger, abortOnError: false },

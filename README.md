@@ -75,8 +75,8 @@ Use `bun run test` para executar o script do Jest. O comando `bun test` aciona o
 
 ## Organização e contribuições
 
-- `src/main.ts` carrega o ambiente, inicia o servidor e configura o encerramento.
-- `src/app.ts` cria a aplicação Fastify usada pelo servidor e pelos testes HTTP.
+- `src/main.ts` carrega o ambiente, inicia o servidor e configura o encerramento. Mantenha o import de `NestFactory` e a chamada a `app.listen()` nesse arquivo para que a Vercel identifique a entrada do NestJS.
+- `src/create-app.ts` cria a aplicação Fastify usada pelo servidor e pelos testes HTTP.
 - `src/app.module.ts` registra o controlador da raiz e os módulos da API. O módulo de disponibilidade está em `src/modules/health/`.
 
 A instalação ativa o Husky em um repositório Git. O hook `pre-commit` executa lint-staged nos arquivos preparados e roda os testes unitários. O hook `commit-msg` usa Commitlint para validar [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), como `chore: configurar a API da TGT`.
@@ -94,7 +94,7 @@ git push origin main
 
 O título e o corpo do commit aparecem nas notas, junto com o escopo e um link para o commit. Use apenas informações que possam ser publicadas. O workflow agrupa `feat`, `fix`, `docs`, `perf` e `test` por categoria e destaca mudanças incompatíveis. Mensagens sem prefixo entram em **Outras mudanças**. Em merges, entram os commits da alteração. Em squash, entra a mensagem do commit resultante.
 
-A primeira release usa a versão do `package.json`, atualmente `0.1.0-beta.1`. As próximas avançam para `0.1.0-beta.2`, `0.1.0-beta.3` e assim por diante. O workflow cria as versões no GitHub sem gravar commits na `main`. O `package.json` e o Swagger continuam com a versão base.
+A primeira release usa a versão do `package.json`. Na fase beta, o contador avança a cada publicação, por exemplo, de `0.1.0-beta.1` para `0.1.0-beta.2` e depois para `0.1.0-beta.3`. O workflow cria as versões no GitHub sem gravar commits na `main`. O `package.json` e o Swagger continuam com a versão base.
 
 Se a versão base passar a ser superior à última release, o workflow adota a nova base. Em versões estáveis, `!` ou `BREAKING CHANGE` aumenta a versão principal, `feat` aumenta a secundária e as demais mudanças aumentam a correção. Vale a mudança de maior impacto do conjunto.
 

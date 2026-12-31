@@ -1,12 +1,16 @@
 import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
+import { NestFactory } from '@nestjs/core';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/create-app.js';
 
 describe('API TGT', () => {
   let app: NestFastifyApplication;
 
   beforeAll(async () => {
-    app = await createApp({ logger: false, swaggerEnabled: false });
+    app = await createApp(NestFactory, {
+      logger: false,
+      swaggerEnabled: false,
+    });
     await app.init();
   });
 
@@ -39,7 +43,10 @@ describe('API TGT', () => {
 });
 
 it('documenta as duas rotas quando o Swagger está ativo', async () => {
-  const app = await createApp({ logger: false, swaggerEnabled: true });
+  const app = await createApp(NestFactory, {
+    logger: false,
+    swaggerEnabled: true,
+  });
   try {
     await app.init();
     const response = await app.inject('/docs-json');
