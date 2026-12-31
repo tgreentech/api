@@ -1,0 +1,89 @@
+{
+  "name": "api",
+  "version": "0.1.0-beta.1",
+  "description": "API da TGT Green Tech",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "node": "^26.0.0"
+  },
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "nest build",
+    "start": "nest start",
+    "start:prod": "node dist/main.js",
+    "lint": "eslint . --max-warnings=0",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "test": "bun run jest --roots ./src",
+    "test:e2e": "bun run jest --roots ./test",
+    "jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@fastify/static": "^10.1.12",
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/platform-fastify": "^12.8.0",
+    "@nestjs/swagger": "^12.2.0",
+    "dotenv": "^18.0.10",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@jest/globals": "^30.5.2",
+    "@nestjs/cli": "^12.1.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "lint-staged": "^17.7.1",
+    "semver": "^7.8.6",
+    "ts-jest": "^29.4.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0"
+  },
+  "overrides": {
+    "@nestjs/schematics": "12.0.17",
+    "glob": "^15.0.14",
+    "minimatch": "^11.0.25"
+  },
+  "trustedDependencies": [],
+  "jest": {
+    "testMatch": [
+      "**/*.spec.ts"
+    ],
+    "extensionsToTreatAsEsm": [
+      ".ts"
+    ],
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "transform": {
+      "^.+\\.ts$": [
+        "ts-jest",
+        {
+          "useESM": true
+        }
+      ]
+    }
+  },
+  "lint-staged": {
+    "*.{ts,mjs}": [
+      "eslint --fix --max-warnings=0",
+      "biome format --write"
+    ],
+    "*.{json,md,yml,yaml}": "biome format --write"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  }
+}
